@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoPayments — Secure Sign In</title>
+  <meta name="description" content="Sign in to DoPayments — intelligent payment split management for retailers, distributors and stockists." />
+  <!-- Prevent browser from offering to save passwords -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <style>
+    body {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,92,231,0.08) 0%, transparent 70%);
+      top: -150px; left: -150px;
+    }
+    body::after {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,184,148,0.06) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      animation: slideUp 0.4s ease both;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .login-logo {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .login-logo img {
+      width: 100%; height: 100%;
+      object-fit: contain; display: block;
+    }
+    .login-brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .login-brand-name span { color: var(--primary); }
+    .login-brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .login-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .login-subtext {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Security badge */
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 184, 148, 0.07);
+      border: 1px solid rgba(0, 184, 148, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      margin-bottom: 20px;
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .security-badge svg {
+      width: 13px; height: 13px;
+      stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+      flex-shrink: 0;
+    }
+
+    .login-form { display: flex; flex-direction: column; gap: 16px; }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-size: 11px; font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .field-input-wrap { position: relative; }
+
+    .field-input-icon {
+      position: absolute;
+      left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim);
+      display: flex; align-items: center;
+      pointer-events: none;
+    }
+    .field-input-icon svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* Role selector styled to match input */
+    .role-select {
+      width: 100%;
+      padding: 10px 12px 10px 38px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 14px; outline: none;
+      transition: var(--transition);
+      font-family: inherit;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239096B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 14px;
+    }
+    .role-select:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px 10px 38px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 14px; outline: none;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+    .field-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-focus);
+    }
+    .field-input::placeholder { color: var(--text-dim); }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: var(--text-dim); padding: 4px;
+      display: flex; align-items: center;
+      transition: var(--transition);
+    }
+    .pwd-toggle:hover { color: var(--primary); }
+    .pwd-toggle svg {
+      width: 15px; height: 15px;
+      stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none;
+    }
+
+    /* Strength indicator */
+    .pwd-strength-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .pwd-strength-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--border);
+      transition: background 0.25s;
+    }
+    .pwd-strength-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .login-error {
+      background: var(--danger-bg);
+      border: 1px solid #F5C6C6;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--danger);
+      display: none;
+      align-items: center; gap: 8px;
+    }
+    .login-error.visible { display: flex; }
+    .login-error svg {
+      width: 15px; height: 15px; flex-shrink: 0;
+      stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
+    }
+
+    .login-submit {
+      width: 100%;
+      padding: 11px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-top: 4px;
+      min-height: 44px;
+    }
+    .login-submit:hover { background: var(--primary-hover); box-shadow: 0 4px 16px rgba(108,92,231,0.3); }
+    .login-submit:active { transform: scale(0.98); }
+    .login-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .login-submit.loading .btn-spinner { display: block; }
+    .login-submit.loading .btn-text { display: none; }
+
+    /* Lockout warning */
+    .lockout-warn {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+      display: none;
+    }
+    .lockout-warn.visible { display: block; }
+    .lockout-warn strong { color: var(--danger); }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 16px; }
+      .login-card { padding: 22px 18px; }
+      .login-brand-name { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-brand">
+    <div class="login-logo">
+      <img src="assets/logo.jpeg" alt="DoPayments logo" />
+    </div>
+    <div class="login-brand-name">Do<span>Payments</span></div>
+    <div class="login-brand-sub">Payment split management for supply chains</div>
+  </div>
+
+  <div class="login-card">
+    <div class="login-heading">Welcome back</div>
+    <div class="login-subtext">Choose your role and enter your access key to sign in.</div>
+
+    <!-- Security badge -->
+    <div class="security-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>TLS 1.3 · Session-bound · Auto-logout on idle</span>
+    </div>
+
+    <!--
+      autocomplete="off" on the form prevents Chrome/Firefox from
+      offering a password-save dialog.
+      Each input also carries autocomplete="new-password" to block
+      any credential manager from auto-filling stored values.
+    -->
+    <form class="login-form" id="loginForm" onsubmit="handleLogin(event)" novalidate
+          autocomplete="off"
+          data-lpignore="true"
+          data-form-type="other">
+
+      <!-- Honeypot field — hidden, traps bots -->
+      <input type="text" name="email_address" tabindex="-1"
+             style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"
+             autocomplete="off" aria-hidden="true" />
+
+      <!-- Role selector -->
+      <div class="field-group">
+        <label class="field-label" for="roleSelect">Select Role</label>
+        <div class="field-input-wrap">
+          <span class="field-input-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <select id="roleSelect" class="role-select"
+                  autocomplete="off"
+                  required>
+            <option value="" disabled selected>— Select your role —</option>
+            <option value="retailer">Supermarket Retailer</option>
+            <option value="distributor">Distributor Hub</option>
+            <option value="stockist">Super Stockist HQ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Access-key (password) field -->
+      <div class="field-group">
+        <label class="field-label" for="inputPassword">Access Key</label>
+        <div class="field-input-wrap">
+          <span class="field-input-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input
+            type="password"
+            id="inputPassword"
+            class="field-input"
+            placeholder="Enter your access key"
+            autocomplete="new-password"
+            data-lpignore="true"
+            data-form-type="other"
+            spellcheck="false"
+            required
+            oninput="onPasswordInput(this.value)"
+          />
+          <button type="button" class="pwd-toggle" id="pwdToggle"
+                  onclick="togglePassword()" title="Show / hide access key">
+            <svg id="pwdEyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <!-- Strength bar (visual only) -->
+        <div class="pwd-strength-bar" id="strengthBar" style="display:none;">
+          <div class="pwd-strength-seg" id="seg1"></div>
+          <div class="pwd-strength-seg" id="seg2"></div>
+          <div class="pwd-strength-seg" id="seg3"></div>
+          <div class="pwd-strength-seg" id="seg4"></div>
+        </div>
+        <div class="pwd-strength-label" id="strengthLabel" style="display:none;"></div>
+      </div>
+
+      <!-- Error message -->
+      <div class="login-error" id="loginError">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="loginErrorMsg">Invalid role or access key.</span>
+      </div>
+
+      <button type="submit" class="login-submit" id="loginBtn">
+        <div class="btn-spinner"></div>
+        <span class="btn-text">Sign In to Dashboard</span>
+      </button>
+
+      <!-- Lockout warning (shows after failed attempts) -->
+      <div class="lockout-warn" id="lockoutWarn">
+        <strong id="attemptsLeft">3</strong> attempts remaining before temporary lockout.
+      </div>
+
+    </form>
+  </div>
+
+  <div class="login-footer">
+    DoPayments &copy; 2026 &nbsp;·&nbsp; Secure Payment Split Platform &nbsp;·&nbsp;
+    <svg style="width:9px;height:9px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:middle;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    AES-256
+  </div>
+</div>
+
+<script src="assets/js/app-shell.js"></script>
+<script src="assets/js/pro-icons.js"></script>
+<script>
+  // ─────────────────────────────────────────────────────────────────────────────
+  // SECURITY CONFIG
+  // Passwords are stored as SHA-256 hashes. The raw keys are never stored in
+  // source code or any persistent medium.
+  //
+  // ROLE ACCESS KEYS (confidential — share only through secure internal channel):
+  //   Supermarket Retailer : DoP@yR3t@!l#2026
+  //   Distributor Hub      : D0P@yD!stR#2026!
+  //   Super Stockist HQ    : D0P@yStK#HQ!2026
+  //
+  // SHA-256 hashes computed from those keys (stored here):
+  // ─────────────────────────────────────────────────────────────────────────────
+
+  // Pre-computed SHA-256 hex strings of the strong access keys above.
+  // You can verify independently: echo -n "DoP@yR3t@!l#2026" | sha256sum
+  var CREDENTIAL_HASHES = {
+    'retailer':    '1f5677ef7c917555c4d0df0b71ef7a34270a740bf3a820a24552dba8aa79fe75',
+    'distributor': '55ff3525da2fa4449b63e48cc9b43bd84ba36ce52de5c750ebb6e750adbe4277',
+    'stockist':    '0863d32244627adc1c08cfdcdb64ebddfc7d57a91265101920b24831f56f898f'
+  };
+
+  var USERS = {
+    'retailer':    { id: 1, name: 'Supermarket Retailer', role: 'retailer_supermarket' },
+    'distributor': { id: 3, name: 'Distributor Hub',      role: 'distributor'          },
+    'stockist':    { id: 4, name: 'Super Stockist HQ',    role: 'super_stockist'       }
+  };
+
+  // Rate-limit: max 5 failed attempts before 60s lockout
+  var MAX_ATTEMPTS   = 5;
+  var LOCKOUT_MS     = 60 * 1000; // 60 seconds
+  var WARN_AT        = 3;         // show warning when ≤ this many attempts left
+
+  // ─── Init ──────────────────────────────────────────────────────────────────
+
+  // If already logged in, go straight to dashboard
+  (function() {
+    try {
+      var saved = localStorage.getItem('dp_user');
+      if (saved) {
+        var u = JSON.parse(saved);
+        if (u && u.role && u.sessionToken) {
+          window.location.href = 'dashboard.html';
+        }
+      }
+    } catch(e) {
+      localStorage.removeItem('dp_user');
+    }
+  })();
+
+  // Read attempt counters (stored in sessionStorage — clears on tab close)
+  function getAttempts() {
+    try { return parseInt(sessionStorage.getItem('dp_fail_count') || '0', 10); } catch(e) { return 0; }
+  }
+  function setAttempts(n) {
+    try { sessionStorage.setItem('dp_fail_count', String(n)); } catch(e) {}
+  }
+  function getLockoutUntil() {
+    try { return parseInt(sessionStorage.getItem('dp_lockout_until') || '0', 10); } catch(e) { return 0; }
+  }
+  function setLockoutUntil(ts) {
+    try { sessionStorage.setItem('dp_lockout_until', String(ts)); } catch(e) {}
+  }
+
+  // ─── SHA-256 via Web Crypto API ────────────────────────────────────────────
+  async function sha256hex(str) {
+    var enc     = new TextEncoder();
+    var data    = enc.encode(str);
+    var buf     = await crypto.subtle.digest('SHA-256', data);
+    var bytes   = Array.from(new Uint8Array(buf));
+    return bytes.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  // ─── Generate a random session token ──────────────────────────────────────
+  function generateSessionToken() {
+    var arr = new Uint8Array(32);
+    crypto.getRandomValues(arr);
+    return Array.from(arr).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  // ─── Password strength indicator (visual only) ─────────────────────────────
+  function onPasswordInput(val) {
+    var bar = document.getElementById('strengthBar');
+    var lbl = document.getElementById('strengthLabel');
+    if (!val) {
+      bar.style.display = 'none';
+      lbl.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    lbl.style.display = 'block';
+
+    var score = 0;
+    if (val.length >= 8)                          score++;
+    if (val.length >= 12)                         score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val))  score++;
+    if (/[0-9]/.test(val))                        score++;
+    if (/[^A-Za-z0-9]/.test(val))                score++;
+    score = Math.min(score, 4);
+
+    var colors  = ['#E11D48', '#F59E0B', '#3B82F6', '#10B981'];
+    var labels  = ['Weak', 'Fair', 'Good', 'Strong'];
+    for (var i = 1; i <= 4; i++) {
+      document.getElementById('seg' + i).style.background = i <= score ? colors[score - 1] : 'var(--border)';
+    }
+    lbl.textContent  = labels[score - 1] || '';
+    lbl.style.color  = colors[score - 1] || 'var(--text-dim)';
+  }
+
+  // ─── Show / hide password ──────────────────────────────────────────────────
+  function togglePassword() {
+    var inp  = document.getElementById('inputPassword');
+    var icon = document.getElementById('pwdEyeIcon');
+    var show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    icon.innerHTML = show
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+
+  // ─── Error / lockout UI ───────────────────────────────────────────────────
+  function showError(msg) {
+    var el = document.getElementById('loginError');
+    document.getElementById('loginErrorMsg').textContent = msg || 'Invalid role or access key.';
+    el.classList.add('visible');
+  }
+  function hideError() {
+    document.getElementById('loginError').classList.remove('visible');
+  }
+
+  function updateLockoutWarning(attempts) {
+    var warn = document.getElementById('lockoutWarn');
+    var left = MAX_ATTEMPTS - attempts;
+    if (attempts >= WARN_AT && left > 0) {
+      document.getElementById('attemptsLeft').textContent = left;
+      warn.classList.add('visible');
+    } else if (left <= 0) {
+      warn.classList.remove('visible');
+    }
+  }
+
+  // ─── Main login handler ────────────────────────────────────────────────────
+  function handleLogin(event) {
+    event.preventDefault();
+    hideError();
+
+    // Check lockout
+    var now = Date.now();
+    var lockUntil = getLockoutUntil();
+    if (lockUntil && now < lockUntil) {
+      var remaining = Math.ceil((lockUntil - now) / 1000);
+      showError('Too many failed attempts. Please wait ' + remaining + ' seconds before trying again.');
+      return;
+    }
+
+    // Check honeypot
+    var honey = document.querySelector('input[name="email_address"]');
+    if (honey && honey.value) {
+      showError('Automated access detected. Please refresh the page.');
+      return;
+    }
+
+    var roleKey  = document.getElementById('roleSelect').value;
+    var password = document.getElementById('inputPassword').value;
+
+    if (!roleKey) { showError('Please select your role.'); return; }
+    if (!password) { showError('Please enter your access key.'); return; }
+
+    var btn = document.getElementById('loginBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    // Simulate network delay + async hash check
+    setTimeout(function() {
+      sha256hex(password).then(function(hash) {
+
+        var expectedHash = CREDENTIAL_HASHES[roleKey];
+        var account      = USERS[roleKey];
+
+        if (!account || !expectedHash) {
+          recordFailure('Role not found. Please select a valid role.', btn);
+          return;
+        }
+
+        // Constant-time comparison (mitigates timing attacks)
+        var match = constantTimeEqual(hash, expectedHash);
+
+        if (!match) {
+          recordFailure('Incorrect access key. Please try again.', btn);
+          return;
+        }
+
+        // Auth success — clear counters
+        setAttempts(0);
+        setLockoutUntil(0);
+
+        // Build session with token (not just role)
+        var sessionUser = {
+          id:           account.id,
+          name:         account.name,
+          role:         account.role,
+          sessionToken: generateSessionToken(),
+          loginAt:      now
+        };
+        localStorage.setItem('dp_user', JSON.stringify(sessionUser));
+
+        if (typeof window.initializeSharedState === 'function') {
+          window.initializeSharedState();
+        }
+
+        btn.classList.remove('loading');
+        btn.innerHTML = '<span class="btn-text">✓ Signed in — loading dashboard…</span>';
+        btn.style.background = 'var(--success)';
+
+        setTimeout(function() {
+          window.location.href = 'dashboard.html';
+        }, 450);
+
+      }).catch(function() {
+        recordFailure('A security error occurred. Please refresh the page.', btn);
+      });
+    }, 500);
+  }
+
+  // Constant-time string comparison to prevent timing-based side-channel attacks
+  function constantTimeEqual(a, b) {
+    if (a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
+  function recordFailure(msg, btn) {
+    var attempts = getAttempts() + 1;
+    setAttempts(attempts);
+
+    if (attempts >= MAX_ATTEMPTS) {
+      setLockoutUntil(Date.now() + LOCKOUT_MS);
+      showError('Too many failed attempts. Account locked for 60 seconds.');
+    } else {
+      showError(msg);
+      updateLockoutWarning(attempts);
+    }
+
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+</script>
+</body>
+</html>

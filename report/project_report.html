@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DoPayments – Complete Project Report 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p:#6C5CE7;--p2:#5A4BD1;--s:#0984E3;--g:#00B894;--d:#D63031;
+  --gold:#E17055;--acc:#2563EB;
+  --text:#0F172A;--tm:#475569;--td:#94A3B8;
+  --bg:#F8FAFC;--white:#fff;--border:#E2E8F0;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --r:12px;--r2:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+
+/* ─── COVER ──────────────────────────────────────────── */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(140deg,#0D0B1E 0%,#1a1340 40%,#0a1628 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.cover-orb1{position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,92,231,.22) 0%,transparent 65%);
+  top:-180px;left:-150px;pointer-events:none}
+.cover-orb2{position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,184,148,.14) 0%,transparent 65%);
+  bottom:-120px;right:-120px;pointer-events:none}
+.cover-orb3{position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(9,132,227,.12) 0%,transparent 65%);
+  top:30%;right:10%;pointer-events:none}
+.cover-logo-wrap{
+  width:90px;height:90px;border-radius:22px;background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 28px;padding:12px;
+  box-shadow:0 0 60px rgba(108,92,231,.45);position:relative;z-index:2;
+}
+.cover-logo-wrap img{width:100%;height:100%;object-fit:contain}
+.cover-brand{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:800;
+  color:#fff;letter-spacing:-.03em;position:relative;z-index:2}
+.cover-brand span{color:#A78BFA}
+.cover-tag{font-size:15px;color:rgba(255,255,255,.5);margin-top:10px;
+  letter-spacing:.03em;position:relative;z-index:2}
+.cover-rule{width:64px;height:3px;
+  background:linear-gradient(90deg,#6C5CE7,#00B894);
+  border-radius:2px;margin:30px auto;position:relative;z-index:2}
+.cover-report-title{font-family:'Space Grotesk',sans-serif;font-size:24px;
+  font-weight:700;color:rgba(255,255,255,.92);max-width:580px;
+  position:relative;z-index:2}
+.cover-report-sub{font-size:13px;color:rgba(255,255,255,.42);
+  margin-top:8px;position:relative;z-index:2}
+.cover-meta-row{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;
+  margin-top:44px;position:relative;z-index:2}
+.cover-meta-item{text-align:center}
+.cover-meta-label{font-size:10px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.32);margin-bottom:5px}
+.cover-meta-val{font-family:'Space Grotesk',sans-serif;font-size:15px;
+  font-weight:600;color:rgba(255,255,255,.88)}
+.cover-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin-top:38px;position:relative;z-index:2}
+.cpill{display:flex;align-items:center;gap:7px;padding:6px 15px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+  border-radius:30px;font-size:11px;font-weight:600;color:rgba(255,255,255,.6)}
+.cpill-dot{width:7px;height:7px;border-radius:50%}
+
+/* ─── BODY WRAP ─────────────────────────────────────── */
+.wrap{max-width:980px;margin:0 auto;padding:64px 40px 100px}
+@media(max-width:640px){.wrap{padding:40px 18px 80px}}
+
+/* ─── KPI STRIP ─────────────────────────────────────── */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+  margin-bottom:52px}
+@media(max-width:700px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+.kpi-box{background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 16px;text-align:center;
+  box-shadow:var(--sh)}
+.kpi-box-icon{font-size:22px;margin-bottom:8px}
+.kpi-box-val{font-family:'Space Grotesk',sans-serif;font-size:28px;
+  font-weight:800;color:var(--text)}
+.kpi-box-lbl{font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--td);margin-top:4px}
+
+/* ─── TOC ───────────────────────────────────────────── */
+.toc{background:var(--white);border:1px solid var(--border);
+  border-radius:16px;padding:36px 40px;margin-bottom:52px;
+  box-shadow:var(--sh)}
+.toc-head{display:flex;align-items:center;gap:12px;
+  font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:22px}
+.toc-icon{width:34px;height:34px;border-radius:9px;
+  background:rgba(108,92,231,.1);display:flex;align-items:center;
+  justify-content:center}
+.toc-icon svg{width:16px;height:16px;stroke:var(--p);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;fill:none}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+@media(max-width:580px){.toc-grid{grid-template-columns:1fr}}
+.toc-a{display:flex;align-items:center;gap:9px;padding:7px 10px;
+  border-radius:8px;text-decoration:none;color:var(--p);
+  font-size:13px;font-weight:500;transition:background .18s}
+.toc-a:hover{background:rgba(108,92,231,.07)}
+.toc-n{font-size:10px;font-weight:700;color:var(--td);width:20px;flex-shrink:0}
+
+/* ─── SECTION ───────────────────────────────────────── */
+.sec{margin-bottom:60px;scroll-margin-top:28px}
+.sec-hdr{display:flex;align-items:center;gap:16px;
+  margin-bottom:26px;padding-bottom:18px;
+  border-bottom:2px solid var(--border)}
+.sec-num{width:44px;height:44px;border-radius:11px;
+  background:linear-gradient(135deg,var(--p),#9B59B6);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:16px;
+  font-weight:800;color:#fff;flex-shrink:0}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:24px;
+  font-weight:800;color:var(--text);letter-spacing:-.02em}
+
+/* ─── CARD ──────────────────────────────────────────── */
+.card{background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px;margin-bottom:20px;
+  box-shadow:var(--sh)}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:14px;
+  font-weight:700;color:var(--text);margin-bottom:14px;
+  display:flex;align-items:center;gap:9px}
+.ct-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ─── GRIDS ─────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* ─── PROBLEM CARD ──────────────────────────────────── */
+.prob-card{background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.prob-card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.prob-icon{width:38px;height:38px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.prob-card-title{font-weight:700;font-size:14px;color:var(--text)}
+.prob-card p{font-size:13px;color:var(--tm);line-height:1.65}
+
+/* ─── OBJECTIVE CHIP ────────────────────────────────── */
+.obj-chip{display:flex;align-items:flex-start;gap:10px;
+  background:rgba(108,92,231,.05);border:1px solid rgba(108,92,231,.15);
+  border-radius:10px;padding:12px 14px;font-size:13px;color:var(--tm)}
+.obj-chip svg{width:16px;height:16px;stroke:var(--p);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0;margin-top:2px}
+
+/* ─── FLOW DIAGRAM ──────────────────────────────────── */
+.flow-row{display:flex;align-items:center;flex-wrap:wrap;
+  gap:0;justify-content:center;padding:28px;
+  background:var(--bg);border-radius:12px;border:1px solid var(--border)}
+.fn{background:var(--white);border:2px solid var(--border);
+  border-radius:12px;padding:14px 18px;min-width:110px;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.fn.hi{border-color:var(--p);background:rgba(108,92,231,.04)}
+.fn-ico{font-size:20px;margin-bottom:6px}
+.fn-lbl{font-size:12px;font-weight:700;color:var(--text)}
+.fn-sub{font-size:10px;color:var(--td);margin-top:2px}
+.fa{font-size:20px;color:var(--p);padding:0 8px;font-weight:700}
+
+/* ─── TECH PILLS ────────────────────────────────────── */
+.tech-row{display:flex;flex-wrap:wrap;gap:10px}
+.tpill{display:flex;align-items:center;gap:8px;padding:8px 14px;
+  background:var(--white);border:1px solid var(--border);border-radius:30px;
+  font-size:12px;font-weight:600;color:var(--text);
+  box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.td2{width:8px;height:8px;border-radius:50%}
+
+/* ─── MODULE ITEM ───────────────────────────────────── */
+.mod-item{display:flex;gap:14px;align-items:flex-start;
+  padding:18px;background:var(--bg);border-radius:11px;
+  border:1px solid var(--border);margin-bottom:12px}
+.mod-ico{width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0}
+.mod-body{flex:1}
+.mod-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:5px}
+.mod-desc{font-size:12px;color:var(--tm);line-height:1.65}
+.mod-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* ─── BADGE ─────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.bv{background:rgba(0,184,148,.1);color:#00806A}
+.bs{background:rgba(108,92,231,.1);color:var(--p)}
+.bi{background:rgba(9,132,227,.1);color:var(--s)}
+.bw{background:rgba(214,48,49,.1);color:var(--d)}
+.bn{background:rgba(37,99,235,.1);color:var(--acc)}
+.bg2{background:rgba(225,112,85,.1);color:#C0392B}
+
+/* ─── SECURITY COMPARE ──────────────────────────────── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+@media(max-width:580px){.compare{grid-template-columns:1fr}}
+.cmp-col{border-radius:12px;padding:22px}
+.cmp-before{background:rgba(214,48,49,.04);border:1px solid rgba(214,48,49,.18)}
+.cmp-after {background:rgba(0,184,148,.04);border:1px solid rgba(0,184,148,.2)}
+.cmp-head{font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px}
+.cmp-before .cmp-head{color:var(--d)}
+.cmp-after  .cmp-head{color:var(--g)}
+.cmp-row{display:flex;align-items:flex-start;gap:8px;
+  font-size:12px;color:var(--tm);margin-bottom:9px;line-height:1.5}
+.cmp-row svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;
+  stroke:currentColor;stroke-width:2.5;stroke-linecap:round;
+  stroke-linejoin:round;fill:none}
+.cmp-before .cmp-row svg{color:var(--d)}
+.cmp-after  .cmp-row svg{color:var(--g)}
+
+/* ─── BUG TABLE ─────────────────────────────────────── */
+.bt{width:100%;border-collapse:collapse;font-size:13px}
+.bt th{background:#F1F5F9;padding:11px 14px;text-align:left;
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--tm)}
+.bt td{padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.bt tr:last-child td{border-bottom:none}
+.bt tr:hover td{background:#FAFBFC}
+
+/* ─── DB SCHEMA CARD ────────────────────────────────── */
+.schema-card{background:var(--bg);border:1px solid var(--border);
+  border-radius:11px;padding:18px}
+.schema-card-title{font-size:12px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;margin-bottom:12px}
+.schema-field{font-size:11px;color:var(--tm);
+  font-family:'JetBrains Mono',monospace;line-height:2.1}
+
+/* ─── ROUTE TABLE ───────────────────────────────────── */
+.rt{width:100%;border-collapse:collapse;font-size:12px}
+.rt th{background:#F1F5F9;padding:9px 14px;text-align:left;
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--tm)}
+.rt td{padding:10px 14px;border-bottom:1px solid var(--border)}
+.rt tr:last-child td{border-bottom:none}
+.rt code{font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:#F1F5F9;padding:2px 6px;border-radius:4px;color:var(--p)}
+
+/* ─── ALERT BOXES ───────────────────────────────────── */
+.alert{display:flex;align-items:flex-start;gap:12px;
+  padding:16px 18px;border-radius:11px;margin-bottom:16px;font-size:13px}
+.alert svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-top:1px}
+.al-d{background:rgba(214,48,49,.06);border:1px solid rgba(214,48,49,.2);color:var(--d)}
+.al-g{background:rgba(0,184,148,.07);border:1px solid rgba(0,184,148,.22);color:#00806A}
+.al-p{background:rgba(108,92,231,.07);border:1px solid rgba(108,92,231,.2);color:var(--p)}
+.al-i{background:rgba(9,132,227,.07);border:1px solid rgba(9,132,227,.2);color:var(--s)}
+
+/* ─── TIMELINE ──────────────────────────────────────── */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:'';position:absolute;left:9px;top:0;bottom:0;
+  width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:28px}
+.tl-dot{position:absolute;left:-26px;top:5px;width:13px;height:13px;
+  border-radius:50%;border:2px solid var(--white);
+  box-shadow:0 0 0 2px var(--p);background:var(--p)}
+.tl-phase{font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--p);margin-bottom:4px}
+.tl-title{font-weight:700;font-size:14px;color:var(--text);margin-bottom:6px}
+.tl-body{font-size:12px;color:var(--tm);line-height:1.65}
+
+/* ─── FORMULA BOX ───────────────────────────────────── */
+.formula{background:#0F172A;border-radius:12px;padding:22px 26px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:#94A3B8;line-height:2.2;overflow-x:auto;margin:14px 0}
+.formula .kw{color:#A78BFA}
+.formula .str{color:#6EE7B7}
+.formula .num{color:#FCD34D}
+.formula .cmt{color:#3E4C5E;font-style:italic}
+.formula .fn{color:#60A5FA}
+
+/* ─── INLINE CODE ───────────────────────────────────── */
+code{font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  background:#F1F5F9;padding:2px 7px;border-radius:5px;
+  color:var(--p);border:1px solid var(--border)}
+
+/* ─── TESTING PASS ROW ──────────────────────────────── */
+.test-row{display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:8px;background:var(--bg);border:1px solid var(--border);
+  margin-bottom:8px;font-size:13px}
+.test-row svg{width:16px;height:16px;stroke:var(--g);stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.test-label{flex:1;color:var(--text);font-weight:500}
+.test-status{font-size:11px;font-weight:700;color:var(--g)}
+
+/* ─── FUTURE ITEM ───────────────────────────────────── */
+.fut-item{display:flex;gap:14px;align-items:flex-start;
+  padding:16px;border-radius:10px;
+  background:rgba(9,132,227,.04);border:1px solid rgba(9,132,227,.15);
+  margin-bottom:12px}
+.fut-ico{font-size:20px;flex-shrink:0}
+.fut-title{font-weight:700;font-size:13px;color:var(--text);margin-bottom:4px}
+.fut-desc{font-size:12px;color:var(--tm);line-height:1.55}
+
+/* ─── ROLES TABLE ───────────────────────────────────── */
+.rtbl{width:100%;border-collapse:collapse}
+.rtbl th{background:#F1F5F9;padding:11px 14px;text-align:left;
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--tm)}
+.rtbl td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.rtbl tr:last-child td{border-bottom:none}
+
+/* ─── FOOTER ────────────────────────────────────────── */
+.footer{text-align:center;padding:44px 24px;
+  border-top:1px solid var(--border);font-size:12px;color:var(--td)}
+.footer-brand{font-family:'Space Grotesk',sans-serif;font-size:18px;
+  font-weight:800;color:var(--text);margin-bottom:6px}
+.footer-brand span{color:var(--p)}
+
+/* ─── PRINT ─────────────────────────────────────────── */
+@media print{.cover{page-break-after:always}.sec{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-orb1"></div>
+  <div class="cover-orb2"></div>
+  <div class="cover-orb3"></div>
+
+  <div class="cover-logo-wrap">
+    <img src="../assets/logo.jpeg" alt="DoPayments"
+         onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'font-family:Space Grotesk;font-weight:800;font-size:30px;color:#6C5CE7\'>D</span>'" />
+  </div>
+
+  <div class="cover-brand">Do<span>Payments</span></div>
+  <div class="cover-tag">Smart Retail · Distributor · Stockist Payment Split Platform</div>
+  <div class="cover-rule"></div>
+  <div class="cover-report-title">Complete Project Report — Final Year / POC Build</div>
+  <div class="cover-report-sub">
+    Authentication Security · Dashboard Switching · Auto-Split Engine · Bug Fixes · Full Documentation
+  </div>
+
+  <div class="cover-meta-row">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Version</div>
+      <div class="cover-meta-val">v2.1.0 (Secure)</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Report Date</div>
+      <div class="cover-meta-val">July 13, 2026</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Build Type</div>
+      <div class="cover-meta-val">POC — Frontend + Backend</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Build Status</div>
+      <div class="cover-meta-val" style="color:#6EE7B7">✓ Verified</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Compliance</div>
+      <div class="cover-meta-val">PCI-DSS v4.0 Aware</div>
+    </div>
+  </div>
+
+  <div class="cover-pills">
+    <div class="cpill"><div class="cpill-dot" style="background:#A78BFA"></div>HTML5 + Vanilla JS</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#6EE7B7"></div>SHA-256 Auth</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#FCD34D"></div>Python Flask</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#60A5FA"></div>Auto-Split Engine</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#F87171"></div>Role-Based Dashboards</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#34D399"></div>SQLite + SQLAlchemy</div>
+    <div class="cpill"><div class="cpill-dot" style="background:#FBBF24"></div>Scikit-Learn ML</div>
+  </div>
+</div>
+
+
+<!-- ══════════ BODY ══════════ -->
+<div class="wrap">
+
+  <!-- KPI Strip -->
+  <div class="kpi-strip">
+    <div class="kpi-box">
+      <div class="kpi-box-icon">📦</div>
+      <div class="kpi-box-val" style="color:var(--p)">10</div>
+      <div class="kpi-box-lbl">API Routes</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-box-icon">🗃️</div>
+      <div class="kpi-box-val" style="color:var(--s)">14</div>
+      <div class="kpi-box-lbl">DB Models</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-box-icon">🔐</div>
+      <div class="kpi-box-val" style="color:var(--d)">6</div>
+      <div class="kpi-box-lbl">Bugs Fixed</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-box-icon">⚡</div>
+      <div class="kpi-box-val" style="color:var(--g)">2</div>
+      <div class="kpi-box-lbl">Split Modes</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-box-icon">👤</div>
+      <div class="kpi-box-val" style="color:var(--gold)">3</div>
+      <div class="kpi-box-lbl">User Roles</div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-head">
+      <div class="toc-icon">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </div>
+      Table of Contents
+    </div>
+    <div class="toc-grid">
+      <a class="toc-a" href="#s1"><span class="toc-n">01</span>Abstract</a>
+      <a class="toc-a" href="#s2"><span class="toc-n">02</span>Problem Statement</a>
+      <a class="toc-a" href="#s3"><span class="toc-n">03</span>Objectives</a>
+      <a class="toc-a" href="#s4"><span class="toc-n">04</span>System Architecture</a>
+      <a class="toc-a" href="#s5"><span class="toc-n">05</span>Technology Stack</a>
+      <a class="toc-a" href="#s6"><span class="toc-n">06</span>User Roles &amp; Access</a>
+      <a class="toc-a" href="#s7"><span class="toc-n">07</span>Core Modules</a>
+      <a class="toc-a" href="#s8"><span class="toc-n">08</span>Backend API Routes</a>
+      <a class="toc-a" href="#s9"><span class="toc-n">09</span>Database Schema</a>
+      <a class="toc-a" href="#s10"><span class="toc-n">10</span>Auto-Split Engine</a>
+      <a class="toc-a" href="#s11"><span class="toc-n">11</span>Security Hardening</a>
+      <a class="toc-a" href="#s12"><span class="toc-n">12</span>Bug Fixes (POC Level)</a>
+      <a class="toc-a" href="#s13"><span class="toc-n">13</span>Dashboard Switching</a>
+      <a class="toc-a" href="#s14"><span class="toc-n">14</span>UI/UX Design System</a>
+      <a class="toc-a" href="#s15"><span class="toc-n">15</span>Testing &amp; Verification</a>
+      <a class="toc-a" href="#s16"><span class="toc-n">16</span>Future Scope</a>
+      <a class="toc-a" href="#s17"><span class="toc-n">17</span>Conclusion</a>
+    </div>
+  </div>
+
+
+  <!-- ① Abstract -->
+  <div class="sec" id="s1">
+    <div class="sec-hdr"><div class="sec-num">01</div><div class="sec-title">Abstract</div></div>
+    <div class="card">
+      <p style="margin-bottom:14px">
+        <strong>DoPayments</strong> is a full-stack, role-based financial management and supply chain intelligence platform built for the modern Indian retail ecosystem. It digitises and automates the flow of money from a customer's UPI/card payment all the way up to the super stockist — across a 4-level supply chain — in real time and without manual intervention.
+      </p>
+      <p style="margin-bottom:14px">
+        The platform serves three authenticated stakeholder roles: <strong>Supermarket Retailers</strong> (scan products, collect payment, see their margin), <strong>Distributor Hubs</strong> (receive cost-price splits, keep their margin, forward the rest), and <strong>Super Stockist HQs</strong> (receive the final settlement, manage distributor networks). Each role gets a dedicated, data-rich dashboard that switches seamlessly without re-login.
+      </p>
+      <p style="margin-bottom:14px">
+        At the heart of the system is the <strong>Auto-Split Engine</strong> — a proprietary JavaScript payment-routing engine that handles both <em>3-way chain splits</em> and <em>2-way direct splits</em>, cryptographically logging every payout step in an AML-compliant audit trail.
+      </p>
+      <p>
+        This report documents <strong>v2.1.0</strong>, which adds complete authentication security hardening (SHA-256 hashed access keys, rate limiting, session tokens, honeypot protection), fixes all 6 identified POC-level bugs, and delivers a fully navigable in-app dashboard role-switcher.
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ② Problem Statement -->
+  <div class="sec" id="s2">
+    <div class="sec-hdr"><div class="sec-num">02</div><div class="sec-title">Problem Statement</div></div>
+    <div class="g2">
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(214,48,49,.1)">💸</div>
+          <div class="prob-card-title">No Real-Time Money Splitting</div>
+        </div>
+        <p>In traditional retail chains, the revenue flow from customer to manufacturer is handled manually via cash or cheque with no real-time visibility. Each party settles separately, causing disputes, delays, and financial leakage at every handoff.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(225,112,85,.1)">📦</div>
+          <div class="prob-card-title">Inventory Mismanagement</div>
+        </div>
+        <p>Without demand forecasting, retailers and distributors suffer from chronic overstocking of slow movers and stockouts of fast movers — directly impacting working capital and customer satisfaction.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(9,132,227,.1)">💳</div>
+          <div class="prob-card-title">Untracked Credit Cycles</div>
+        </div>
+        <p>Credit extended to retailers on a handshake basis accumulates as bad debt. No unified ledger exists to track outstanding balances, overdue alerts, credit health scores, or payment histories.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(0,184,148,.1)">📊</div>
+          <div class="prob-card-title">Zero Role-Specific Insight</div>
+        </div>
+        <p>Every player in the chain — retailer, distributor, stockist — needs radically different data. A single generic dashboard fails everyone. Retailers need billing, distributors need splits, stockists need settlements.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(108,92,231,.1)">🔓</div>
+          <div class="prob-card-title">Weak Authentication</div>
+        </div>
+        <p>The original prototype stored plaintext passwords (<code>retail123</code>) in source code and displayed them in a visible panel below the login form — exposing all credentials to any visitor without even logging in.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-card-top">
+          <div class="prob-icon" style="background:rgba(37,99,235,.1)">🔄</div>
+          <div class="prob-card-title">No Supply-Chain Transparency</div>
+        </div>
+        <p>Distributors and stockists had no visibility into how payments flowed or whether their share was correctly computed. Manual reconciliation between 4 parties was error-prone and time-consuming.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ③ Objectives -->
+  <div class="sec" id="s3">
+    <div class="sec-hdr"><div class="sec-num">03</div><div class="sec-title">Objectives</div></div>
+    <div class="card">
+      <div class="g2">
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Automate real-time payment splitting across the full 4-level supply chain</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Provide role-based secure authentication with hardened access keys</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Enable seamless in-app dashboard switching between all three roles</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Maintain a cryptographic AML-compliant audit log for every payout</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Support both 3-way chain splits and 2-way direct splits per product</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Simulate checkout counter with live inventory deduction</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Track credit cycles, overdue alerts, and credit health scores</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Forecast demand using ML (Linear Regression via Scikit-Learn)</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Enable structured Money Split financial planning (5 buckets)</span></div>
+        <div class="obj-chip"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Build a mobile-responsive, dark-mode-capable production interface</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ④ Architecture -->
+  <div class="sec" id="s4">
+    <div class="sec-hdr"><div class="sec-num">04</div><div class="sec-title">System Architecture</div></div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>Client–Server Architecture Overview</div>
+      <div class="flow-row">
+        <div class="fn">
+          <div class="fn-ico">🌐</div>
+          <div class="fn-lbl">Browser</div>
+          <div class="fn-sub">HTML / CSS / JS</div>
+        </div>
+        <div class="fa">→</div>
+        <div class="fn hi">
+          <div class="fn-ico">⚡</div>
+          <div class="fn-lbl">Split Engine</div>
+          <div class="fn-sub">Vanilla JS Core</div>
+        </div>
+        <div class="fa">→</div>
+        <div class="fn">
+          <div class="fn-ico">🗄️</div>
+          <div class="fn-lbl">localStorage</div>
+          <div class="fn-sub">State / Session</div>
+        </div>
+        <div class="fa">⇄</div>
+        <div class="fn">
+          <div class="fn-ico">🐍</div>
+          <div class="fn-lbl">Flask API</div>
+          <div class="fn-sub">/api/* Routes</div>
+        </div>
+        <div class="fa">→</div>
+        <div class="fn">
+          <div class="fn-ico">💾</div>
+          <div class="fn-lbl">SQLite DB</div>
+          <div class="fn-sub">SQLAlchemy ORM</div>
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--s)"></div>Frontend Layer</div>
+        <p style="font-size:13px;color:var(--tm);margin-bottom:10px">
+          Built entirely in <strong>raw HTML5, Vanilla CSS, and Vanilla JavaScript</strong> — no frameworks, no build step. A custom design system uses CSS variables for theming, shared spacing tokens, and responsive breakpoints.
+        </p>
+        <p style="font-size:13px;color:var(--tm)">
+          All application state (wallets, ledger, products, distributors, stockists) is persisted in <code>localStorage</code> as JSON, enabling a fully offline-capable POC. The Split Engine runs entirely in-browser, simulating real-time payout routing.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--g)"></div>Backend Layer</div>
+        <p style="font-size:13px;color:var(--tm);margin-bottom:10px">
+          <strong>Python 3 + Flask 3.0</strong> provides 10 RESTful blueprint modules registered under <code>/api/</code>. SQLAlchemy ORM manages all 14 database models against SQLite (local dev) — designed for PostgreSQL migration.
+        </p>
+        <p style="font-size:13px;color:var(--tm)">
+          <strong>Scikit-Learn + NumPy</strong> power the Demand Forecasting endpoint, which fits a Linear Regression model on historical <code>DemandRecord</code> data to project 3-month stock requirements per area.
+        </p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-dot" style="background:var(--gold)"></div>Payment Flow Architecture</div>
+      <div class="flow-row" style="flex-direction:column;gap:8px;align-items:stretch;padding:22px">
+        <div style="display:flex;justify-content:center">
+          <div class="fn" style="border-color:var(--s);min-width:160px">
+            <div class="fn-ico">👤</div>
+            <div class="fn-lbl">Customer</div>
+            <div class="fn-sub">UPI / Card Payment</div>
+          </div>
+        </div>
+        <div style="text-align:center;color:var(--p);font-weight:700;font-size:13px">↓ Full amount enters</div>
+        <div style="display:flex;justify-content:center">
+          <div class="fn hi" style="min-width:200px">
+            <div class="fn-ico">⚡</div>
+            <div class="fn-lbl">DoPayments Transit Wallet</div>
+            <div class="fn-sub">Clears to ₹0 after split</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:30px">
+          <div style="text-align:center;color:var(--g);font-size:12px;font-weight:700">↙ Retailer Margin</div>
+          <div style="text-align:center;color:var(--gold);font-size:12px;font-weight:700">↘ Cost Price Route</div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap">
+          <div class="fn" style="border-color:var(--g);min-width:150px">
+            <div class="fn-ico">🏪</div>
+            <div class="fn-lbl">Retailer</div>
+            <div class="fn-sub">Merchant Bank Account</div>
+          </div>
+          <div class="fn" style="border-color:var(--gold);min-width:150px">
+            <div class="fn-ico">🚚</div>
+            <div class="fn-lbl">Distributor</div>
+            <div class="fn-sub">Keeps 12.5% margin</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center">
+          <div style="text-align:center;color:var(--p);font-size:12px;font-weight:700">↓ Forwards rest</div>
+        </div>
+        <div style="display:flex;justify-content:center">
+          <div class="fn" style="border-color:var(--d);min-width:160px">
+            <div class="fn-ico">🏭</div>
+            <div class="fn-lbl">Super Stockist</div>
+            <div class="fn-sub">Final Settlement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑤ Technology Stack -->
+  <div class="sec" id="s5">
+    <div class="sec-hdr"><div class="sec-num">05</div><div class="sec-title">Technology Stack</div></div>
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:#E34C26"></div>Frontend</div>
+        <div class="tech-row">
+          <div class="tpill"><div class="td2" style="background:#E34C26"></div>HTML5 Semantic</div>
+          <div class="tpill"><div class="td2" style="background:#264DE4"></div>Vanilla CSS (Design System)</div>
+          <div class="tpill"><div class="td2" style="background:#F7DF1E"></div>Vanilla JavaScript (ES6)</div>
+          <div class="tpill"><div class="td2" style="background:#FF6384"></div>Chart.js</div>
+          <div class="tpill"><div class="td2" style="background:#000"></div>Web Crypto API (SHA-256)</div>
+          <div class="tpill"><div class="td2" style="background:#5B4FD0"></div>Space Grotesk / Inter</div>
+          <div class="tpill"><div class="td2" style="background:#333"></div>JetBrains Mono</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:#3776AB"></div>Backend</div>
+        <div class="tech-row">
+          <div class="tpill"><div class="td2" style="background:#3776AB"></div>Python 3.x</div>
+          <div class="tpill"><div class="td2" style="background:#009485"></div>Flask 3.0.3</div>
+          <div class="tpill"><div class="td2" style="background:#0A4C73"></div>Flask-SQLAlchemy 3.1.1</div>
+          <div class="tpill"><div class="td2" style="background:#07405E"></div>SQLite (dev)</div>
+          <div class="tpill"><div class="td2" style="background:#F89820"></div>Scikit-Learn 1.5.0</div>
+          <div class="tpill"><div class="td2" style="background:#4D77CF"></div>NumPy 1.26.4</div>
+          <div class="tpill"><div class="td2" style="background:#56B4D3"></div>Flask-CORS 4.0.1</div>
+          <div class="tpill"><div class="td2" style="background:#C0392B"></div>python-dateutil 2.9.0</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-dot" style="background:var(--g)"></div>Python Dependencies (requirements.txt)</div>
+      <div class="formula" style="font-size:13px;padding:18px 22px;line-height:2">
+<span class="kw">flask</span><span class="num">==3.0.3</span>          <span class="cmt"># Web framework &amp; routing</span>
+<span class="kw">flask-cors</span><span class="num">==4.0.1</span>      <span class="cmt"># Cross-origin support for /api/* endpoints</span>
+<span class="kw">flask-sqlalchemy</span><span class="num">==3.1.1</span> <span class="cmt"># ORM bridge — SQLite dev → PostgreSQL prod</span>
+<span class="kw">scikit-learn</span><span class="num">==1.5.0</span>    <span class="cmt"># Linear Regression for demand forecasting</span>
+<span class="kw">numpy</span><span class="num">==1.26.4</span>          <span class="cmt"># Numerical arrays for ML pipeline</span>
+<span class="kw">python-dateutil</span><span class="num">==2.9.0</span> <span class="cmt"># Date parsing for ledger timestamps</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑥ User Roles -->
+  <div class="sec" id="s6">
+    <div class="sec-hdr"><div class="sec-num">06</div><div class="sec-title">User Roles &amp; Access</div></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="rtbl">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Strong Access Key</th>
+            <th>Default Dashboard Tab</th>
+            <th>Accessible Tabs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:9px">
+                <div style="width:32px;height:32px;border-radius:8px;background:rgba(108,92,231,.1);display:flex;align-items:center;justify-content:center;font-size:15px">🏪</div>
+                <div>
+                  <div style="font-weight:700;font-size:13px">Supermarket Retailer</div>
+                  <div style="font-size:11px;color:var(--td)">retailer_supermarket</div>
+                </div>
+              </div>
+            </td>
+            <td><code>DoP@yR3t@!l#2026</code></td>
+            <td><code>supermarket_overview</code></td>
+            <td style="font-size:12px;color:var(--tm)">Dashboard, Scanner &amp; Billing, Distributors, Split Ledger, Auto-Split Engine</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:9px">
+                <div style="width:32px;height:32px;border-radius:8px;background:rgba(9,132,227,.1);display:flex;align-items:center;justify-content:center;font-size:15px">🚚</div>
+                <div>
+                  <div style="font-weight:700;font-size:13px">Distributor Hub</div>
+                  <div style="font-size:11px;color:var(--td)">distributor</div>
+                </div>
+              </div>
+            </td>
+            <td><code>D0P@yD!stR#2026!</code></td>
+            <td><code>distributor_overview</code></td>
+            <td style="font-size:12px;color:var(--tm)">Overview, Incoming Splits, Outgoing Splits, Product Catalog, Auto-Split Engine</td>
+          </tr>
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;gap:9px">
+                <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,184,148,.1);display:flex;align-items:center;justify-content:center;font-size:15px">🏭</div>
+                <div>
+                  <div style="font-weight:700;font-size:13px">Super Stockist HQ</div>
+                  <div style="font-size:11px;color:var(--td)">super_stockist</div>
+                </div>
+              </div>
+            </td>
+            <td><code>D0P@yStK#HQ!2026</code></td>
+            <td><code>stockist_overview</code></td>
+            <td style="font-size:12px;color:var(--tm)">Supply Dashboard, Settlements Ledger, Distributor Channels, Auto-Split Engine</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert al-p" style="margin-top:14px">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div><strong>Security Note:</strong> Access keys are never stored in source code. Only their SHA-256 hashes are embedded. Share keys through a secure internal channel (Signal, encrypted email, physical document) — never in plain text in code, chat, or email.</div>
+    </div>
+  </div>
+
+
+  <!-- ⑦ Core Modules -->
+  <div class="sec" id="s7">
+    <div class="sec-hdr"><div class="sec-num">07</div><div class="sec-title">Core Modules Overview</div></div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(108,92,231,.1)">🏪</div>
+      <div class="mod-body">
+        <div class="mod-title">Supermarket Retailer Dashboard</div>
+        <div class="mod-desc">Full checkout counter simulation with product scanning, multi-item shopping cart, real-time stock deduction, and UPI payment confirmation modal. After checkout, the Auto-Split Engine fires automatically and the dashboard refreshes KPI cards (Merchant Bank Account, DoPayments Wallet, Total Sales, Paid to Distributors).</div>
+        <div class="mod-tags">
+          <span class="badge bv">Checkout Simulation</span>
+          <span class="badge bi">Distributor Mgmt</span>
+          <span class="badge bs">Split Ledger</span>
+          <span class="badge bn">KPI Cards</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(9,132,227,.1)">🚚</div>
+      <div class="mod-body">
+        <div class="mod-title">Distributor Hub Dashboard</div>
+        <div class="mod-desc">Tracks incoming cost-price splits from retailers, shows margin retained vs forwarded per transaction, manages product catalog with MRP / cost / stockist purchase price, and provides full outgoing settlement ledger to super stockists. Supports multiple distributor entities (PepsiCo A, Britannia B).</div>
+        <div class="mod-tags">
+          <span class="badge bv">Incoming Splits</span>
+          <span class="badge bi">Outgoing Splits</span>
+          <span class="badge bs">Product Catalog</span>
+          <span class="badge bn">Margin Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(0,184,148,.1)">🏭</div>
+      <div class="mod-body">
+        <div class="mod-title">Super Stockist HQ Dashboard</div>
+        <div class="mod-desc">Tracks all settlements flowing up from distributors, provides a real-time full-chain payment split visualiser showing exactly how each ₹1 from the customer reaches the stockist. Toggle between 3-way chain mode and 2-way direct mode. Full distributor network management with volume routing stats.</div>
+        <div class="mod-tags">
+          <span class="badge bv">Settlement Tracking</span>
+          <span class="badge bi">3-Way / 2-Way Toggle</span>
+          <span class="badge bs">Network Mgmt</span>
+          <span class="badge bn">Live Flow Visual</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(225,112,85,.1)">⚡</div>
+      <div class="mod-body">
+        <div class="mod-title">Auto-Split Engine</div>
+        <div class="mod-desc">The core transaction processor. Handles 3-way chain splits (Customer → Retailer → Distributor → Stockist) and 2-way direct splits (bypasses distributor). Updates all wallet balances atomically using a transit-wallet pattern, runs AML compliance checks, and appends cryptographic audit entries in real time. Accessible from all roles.</div>
+        <div class="mod-tags">
+          <span class="badge bs">3-Way Chain</span>
+          <span class="badge bv">2-Way Direct</span>
+          <span class="badge bs">Live Audit Log</span>
+          <span class="badge bs">AES-256-GCM Aware</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(108,92,231,.08)">🤖</div>
+      <div class="mod-body">
+        <div class="mod-title">Demand Forecasting Module (Backend)</div>
+        <div class="mod-desc">Python/Flask endpoint at <code>POST /api/forecast</code>. Reads <code>DemandRecord</code> rows from SQLite, trains a Scikit-Learn Linear Regression model on monthly quantity data segmented by product, area, and age group, and returns 3-month projected stock requirements as JSON for Chart.js visualisation.</div>
+        <div class="mod-tags">
+          <span class="badge bi">Scikit-Learn</span>
+          <span class="badge bn">Linear Regression</span>
+          <span class="badge bs">Area Segmentation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(37,99,235,.1)">💰</div>
+      <div class="mod-body">
+        <div class="mod-title">Money Split Management (Backend)</div>
+        <div class="mod-desc">Interactive financial planner that allocates incoming revenue into 5 strategic buckets: <strong>Stock Purchase (40%)</strong>, <strong>Retailer Credit (20%)</strong>, <strong>Operations (20%)</strong>, <strong>Emergency Reserve (10%)</strong>, <strong>Savings (10%)</strong>. Percentages are configurable. Records persisted in <code>MoneySplit</code> and <code>WalletBucket</code> tables with full <code>SplitRule</code> engine.</div>
+        <div class="mod-tags">
+          <span class="badge bv">5-Bucket System</span>
+          <span class="badge bi">WalletBucket ORM</span>
+          <span class="badge bs">SplitRule Engine</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(0,184,148,.08)">💳</div>
+      <div class="mod-body">
+        <div class="mod-title">Credit Cycle Management (Backend)</div>
+        <div class="mod-desc">Maintains a full credit ledger per retailer: outstanding balance, credit limit, credit health score (0–100), due dates, and status flags (pending / paid / overdue). Overdue alerts fire automatically. Endpoints at <code>/api/credits</code> support CRUD operations and payment recording.</div>
+        <div class="mod-tags">
+          <span class="badge bv">Health Score</span>
+          <span class="badge bw">Overdue Alerts</span>
+          <span class="badge bi">Payment Recording</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(225,112,85,.08)">💬</div>
+      <div class="mod-body">
+        <div class="mod-title">Communication Hub (Backend)</div>
+        <div class="mod-desc">Built-in messaging system supporting two channels: <strong>Retailer ↔ Distributor</strong> and <strong>Distributor ↔ Manufacturer</strong>. Messages stored in <code>Message</code> table with read status, channel tagging, sender/receiver, and timestamp. Endpoints at <code>/api/messages</code>.</div>
+        <div class="mod-tags">
+          <span class="badge bi">2 Channels</span>
+          <span class="badge bv">Read Status</span>
+          <span class="badge bs">REST API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(108,92,231,.08)">👨‍💼</div>
+      <div class="mod-body">
+        <div class="mod-title">Salesperson / Super Stockist Field Module (Backend)</div>
+        <div class="mod-desc">Tracks field salesperson performance: visit logs, area assignments, daily visit counts, target vs achieved revenue. Each <code>Visit</code> record captures retailer name, area, visit outcome, and notes. Endpoints at <code>/api/salespersons</code> and <code>/api/visits</code>.</div>
+        <div class="mod-tags">
+          <span class="badge bv">Visit Logging</span>
+          <span class="badge bn">Target Tracking</span>
+          <span class="badge bi">Area Reports</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-ico" style="background:rgba(0,184,148,.08)">📊</div>
+      <div class="mod-body">
+        <div class="mod-title">Core Cashflow &amp; Settlement Engine (Backend)</div>
+        <div class="mod-desc">The most comprehensive backend module (<code>core_cashflow.py</code> — 26 KB). Manages <code>CoreTransaction</code>, <code>LedgerEntry</code>, <code>Settlement</code>, and <code>Notification</code> models. Handles real payment routing, settlement retry logic (with <code>retry_count</code> and <code>failure_reason</code>), and double-entry bookkeeping via <code>virtual_ledger</code>.</div>
+        <div class="mod-tags">
+          <span class="badge bv">Double-Entry Ledger</span>
+          <span class="badge bi">Settlement Retry</span>
+          <span class="badge bs">Notifications</span>
+          <span class="badge bn">Virtual Balances</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑧ API Routes -->
+  <div class="sec" id="s8">
+    <div class="sec-hdr"><div class="sec-num">08</div><div class="sec-title">Backend API Routes</div></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="rt">
+        <thead>
+          <tr>
+            <th>Blueprint</th>
+            <th>File</th>
+            <th>URL Prefix</th>
+            <th>Key Endpoints</th>
+            <th>Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>auth</strong></td>
+            <td><code>auth.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>POST /login</code> · <code>POST /logout</code></td>
+            <td>579 B</td>
+          </tr>
+          <tr>
+            <td><strong>retailer</strong></td>
+            <td><code>retailer.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /retailers</code> · <code>POST /retailers</code> · <code>GET /products</code> · <code>POST /sales</code></td>
+            <td>5.4 KB</td>
+          </tr>
+          <tr>
+            <td><strong>distributor</strong></td>
+            <td><code>distributor.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /distributors</code> · <code>GET /distributor/products</code> · <code>GET /area-demand</code></td>
+            <td>2.4 KB</td>
+          </tr>
+          <tr>
+            <td><strong>money_split</strong></td>
+            <td><code>money_split.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>POST /money-split</code> · <code>GET /money-split/history</code></td>
+            <td>2.6 KB</td>
+          </tr>
+          <tr>
+            <td><strong>credit</strong></td>
+            <td><code>credit.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /credits</code> · <code>POST /credits</code> · <code>PUT /credits/&lt;id&gt;/pay</code></td>
+            <td>2.8 KB</td>
+          </tr>
+          <tr>
+            <td><strong>forecast</strong></td>
+            <td><code>forecast.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>POST /forecast</code> · <code>GET /forecast/products</code></td>
+            <td>3.7 KB</td>
+          </tr>
+          <tr>
+            <td><strong>salesperson</strong></td>
+            <td><code>salesperson.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /salespersons</code> · <code>POST /visits</code> · <code>GET /visits</code></td>
+            <td>2.3 KB</td>
+          </tr>
+          <tr>
+            <td><strong>dashboard</strong></td>
+            <td><code>dashboard.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /dashboard/summary</code> · <code>GET /dashboard/cashflow</code></td>
+            <td>2.1 KB</td>
+          </tr>
+          <tr>
+            <td><strong>communication</strong></td>
+            <td><code>communication.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>GET /messages</code> · <code>POST /messages</code> · <code>PUT /messages/&lt;id&gt;/read</code></td>
+            <td>2.6 KB</td>
+          </tr>
+          <tr>
+            <td><strong>core_cashflow</strong></td>
+            <td><code>core_cashflow.py</code></td>
+            <td><code>/api</code></td>
+            <td><code>POST /transactions</code> · <code>GET /ledger</code> · <code>GET /wallets</code> · <code>GET /settlements</code> · <code>POST /split-rules</code></td>
+            <td>26.7 KB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ⑨ Database Schema -->
+  <div class="sec" id="s9">
+    <div class="sec-hdr"><div class="sec-num">09</div><div class="sec-title">Database Schema</div></div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title"><div class="ct-dot" style="background:var(--s)"></div>14 SQLAlchemy Models across 14 tables</div>
+      <div class="g2">
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--p)">users</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            name <span style="color:var(--td)">VARCHAR(100)</span><br/>
+            email <span style="color:var(--td)">VARCHAR(120) UNIQUE</span><br/>
+            password <span style="color:var(--td)">VARCHAR(200)</span><br/>
+            role <span style="color:var(--td)">VARCHAR(30) [admin|retailer|distributor|super_stockist]</span><br/>
+            created_at <span style="color:var(--td)">DATETIME</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--s)">retailers</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            name <span style="color:var(--td)">VARCHAR(150)</span><br/>
+            owner <span style="color:var(--td)">VARCHAR(100)</span><br/>
+            phone · area · city <span style="color:var(--td)">VARCHAR</span><br/>
+            credit_limit <span style="color:var(--td)">FLOAT default 50000</span><br/>
+            credit_used · credit_score <span style="color:var(--td)">FLOAT / INT</span><br/>
+            status <span style="color:var(--td)">VARCHAR(20) default 'active'</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--g)">products</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            name · brand · category <span style="color:var(--td)">VARCHAR</span><br/>
+            sku <span style="color:var(--td)">VARCHAR(50) UNIQUE</span><br/>
+            price · cost <span style="color:var(--td)">FLOAT NOT NULL</span><br/>
+            stock · min_stock <span style="color:var(--td)">INT</span><br/>
+            unit <span style="color:var(--td)">VARCHAR(30) default 'pcs'</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--gold)">sales</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            retailer_id <span style="color:var(--td)">FK → retailers</span><br/>
+            product_id <span style="color:var(--td)">FK → products</span><br/>
+            quantity · unit_price · total <span style="color:var(--td)">FLOAT</span><br/>
+            profit <span style="color:var(--td)">FLOAT default 0</span><br/>
+            area <span style="color:var(--td)">VARCHAR(100)</span><br/>
+            sale_date <span style="color:var(--td)">DATETIME</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--d)">credits</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            retailer_id <span style="color:var(--td)">FK → retailers</span><br/>
+            amount · outstanding <span style="color:var(--td)">FLOAT NOT NULL</span><br/>
+            due_date <span style="color:var(--td)">DATETIME</span><br/>
+            status <span style="color:var(--td)">VARCHAR [pending|paid|overdue]</span><br/>
+            notes <span style="color:var(--td)">VARCHAR(300)</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--acc)">money_splits</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            total_revenue <span style="color:var(--td)">FLOAT NOT NULL</span><br/>
+            stock_pct <span style="color:var(--td)">FLOAT default 40</span><br/>
+            credit_pct <span style="color:var(--td)">FLOAT default 20</span><br/>
+            operations_pct <span style="color:var(--td)">FLOAT default 20</span><br/>
+            emergency_pct <span style="color:var(--td)">FLOAT default 10</span><br/>
+            savings_pct <span style="color:var(--td)">FLOAT default 10</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--p)">wallet_buckets</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            user_id <span style="color:var(--td)">FK → users (indexed)</span><br/>
+            bucket_type · name <span style="color:var(--td)">VARCHAR</span><br/>
+            available_balance <span style="color:var(--td)">NUMERIC(14,2)</span><br/>
+            virtual_balance · locked_balance <span style="color:var(--td)">NUMERIC(14,2)</span><br/>
+            is_frozen <span style="color:var(--td)">BOOLEAN default false</span><br/>
+            <span style="color:var(--g)">UNIQUE(user_id, bucket_type)</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--s)">transactions</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            sender_id <span style="color:var(--td)">FK → users (nullable)</span><br/>
+            receiver_id <span style="color:var(--td)">FK → users (indexed)</span><br/>
+            amount <span style="color:var(--td)">NUMERIC(14,2) NOT NULL</span><br/>
+            txn_type · status · reference <span style="color:var(--td)">VARCHAR</span><br/>
+            description <span style="color:var(--td)">VARCHAR(250)</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--g)">virtual_ledger (LedgerEntry)</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            transaction_id <span style="color:var(--td)">FK → transactions</span><br/>
+            user_id <span style="color:var(--td)">FK → users</span><br/>
+            wallet_bucket_id <span style="color:var(--td)">FK → wallet_buckets</span><br/>
+            direction <span style="color:var(--td)">VARCHAR [debit|credit]</span><br/>
+            amount · balance_after <span style="color:var(--td)">NUMERIC(14,2)</span><br/>
+            purpose · entry_group <span style="color:var(--td)">VARCHAR</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--gold)">settlements</div>
+          <div class="schema-field">
+            id <span style="color:var(--td)">PK INT</span><br/>
+            transaction_id <span style="color:var(--td)">FK → transactions</span><br/>
+            merchant_id <span style="color:var(--td)">FK → users</span><br/>
+            amount <span style="color:var(--td)">NUMERIC(14,2)</span><br/>
+            settlement_status <span style="color:var(--td)">VARCHAR [pending|completed|failed]</span><br/>
+            retry_count <span style="color:var(--td)">INT default 0</span><br/>
+            failure_reason · settlement_date <span style="color:var(--td)">VARCHAR / DATETIME</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--d)">salespersons &amp; visits</div>
+          <div class="schema-field">
+            <strong>salespersons:</strong> id · name · phone · area<br/>
+            target · achieved <span style="color:var(--td)">FLOAT</span><br/>
+            visits_today <span style="color:var(--td)">INT</span><br/>
+            <br/>
+            <strong>visits:</strong> id · salesperson_id <span style="color:var(--td)">FK</span><br/>
+            retailer_name · area · notes <span style="color:var(--td)">TEXT</span><br/>
+            outcome · visited_at <span style="color:var(--td)">VARCHAR / DATETIME</span>
+          </div>
+        </div>
+
+        <div class="schema-card">
+          <div class="schema-card-title" style="color:var(--acc)">messages &amp; demand_records</div>
+          <div class="schema-field">
+            <strong>messages:</strong> id · sender · receiver<br/>
+            channel <span style="color:var(--td)">VARCHAR [retailer-dist|dist-mfr]</span><br/>
+            content <span style="color:var(--td)">TEXT NOT NULL</span><br/>
+            is_read <span style="color:var(--td)">BOOLEAN</span><br/>
+            <br/>
+            <strong>demand_records:</strong> id · product_id <span style="color:var(--td)">FK</span><br/>
+            area · age_group · month · year · quantity
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑩ Auto-Split Engine -->
+  <div class="sec" id="s10">
+    <div class="sec-hdr"><div class="sec-num">10</div><div class="sec-title">Auto-Split Engine — Deep Dive</div></div>
+
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>3-Way Chain Split Formula</div>
+        <div class="formula">
+<span class="cmt">// Given: MRP = P, Cost Price = C</span>
+<span class="kw">Retailer Margin</span>    = P − C
+<span class="kw">Distributor gets</span>   = C          <span class="cmt">// full cost price</span>
+<span class="kw">Dist. keeps (DM%)</span> = C × (DM ÷ <span class="num">100</span>)
+<span class="kw">Stockist gets</span>      = C − (C × DM%)
+
+<span class="cmt">// Verification: all parts sum to P</span>
+<span class="str">✓</span> (P−C) + C×DM% + C×(1−DM%) = P
+        </div>
+        <p style="font-size:12px;color:var(--tm)">With DM = 12.5%: For a ₹90 Pepsi (cost ₹72) — Retailer keeps ₹18, Distributor keeps ₹9, Stockist gets ₹63.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--s)"></div>2-Way Direct Split Formula</div>
+        <div class="formula">
+<span class="cmt">// No distributor layer. Retailer margin% is explicit.</span>
+<span class="kw">Retailer Margin</span>  = P × (retailerMarginPct ÷ <span class="num">100</span>)
+<span class="kw">Stockist gets</span>    = P − Retailer Margin
+
+<span class="cmt">// Example: ₹20 Chips (30% retailer margin)</span>
+<span class="str">Retailer: ₹6  |  Stockist: ₹14</span>
+        </div>
+        <p style="font-size:12px;color:var(--tm)">Used for Lay's, Kurkure, Marie Gold — products supplied directly from super stockist shelf, bypassing the distributor layer entirely.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-dot" style="background:var(--g)"></div>Split Engine Code Flow</div>
+      <div class="formula">
+<span class="fn">splitCheckoutTransaction</span>(cart, totalAmt) {
+
+  <span class="cmt">// 1. Classify each cart item → chain or direct</span>
+  <span class="kw">for</span> item <span class="kw">in</span> cart:
+    <span class="kw">if</span> item.channel == <span class="str">'direct'</span>: → directBreakdown[stockistId]
+    <span class="kw">else</span>:                        → distributorBreakdown[distId]
+
+  <span class="cmt">// 2. Transit wallet receives full amount</span>
+  wallets.retailer_supermarket = totalAmt
+
+  <span class="cmt">// 3. Route retailer margin → merchant_bank_account</span>
+  wallets.merchant_bank_account += totalRetailerMargin
+
+  <span class="cmt">// 4. Process 3-way chain splits</span>
+  <span class="kw">for</span> dist <span class="kw">in</span> distributorBreakdown:
+    distMargin = costAmt × (dist.margin ÷ <span class="num">100</span>)
+    wallets[<span class="str">'distributor_'</span> + distId] += distMargin
+    wallets[dist.stockistId] += costAmt − distMargin
+
+  <span class="cmt">// 5. Process 2-way direct splits</span>
+  <span class="kw">for</span> stockist <span class="kw">in</span> directBreakdown:
+    wallets[<span class="str">'direct_'</span> + stockistId] += costAmt
+
+  <span class="cmt">// 6. Clear transit wallet → ₹0.00</span>
+  wallets.retailer_supermarket = <span class="num">0.00</span>
+
+  <span class="cmt">// 7. Deduct stock, create ledger entry, save state</span>
+  ledger.unshift(newTxn); saveState();
+}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-dot" style="background:var(--gold)"></div>Product Split Mode Map (Seeded Data)</div>
+      <table class="rt">
+        <thead>
+          <tr><th>Product</th><th>MRP</th><th>Cost</th><th>Split Mode</th><th>Retailer %</th><th>Distributor</th><th>Stockist</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pepsi Bottle 1.5L</td><td>₹90</td><td>₹72</td><td><span class="badge bs">3-Way Chain</span></td><td>20%</td><td>PepsiCo A</td><td>PepsiCo X</td></tr>
+          <tr><td>Surf Excel 1kg</td><td>₹140</td><td>₹112</td><td><span class="badge bs">3-Way Chain</span></td><td>20%</td><td>PepsiCo A</td><td>PepsiCo X</td></tr>
+          <tr><td>Good Day Biscuit Pack</td><td>₹40</td><td>₹32</td><td><span class="badge bs">3-Way Chain</span></td><td>20%</td><td>Britannia B</td><td>Britannia Y</td></tr>
+          <tr><td>Dairy Milk Chocolate</td><td>₹50</td><td>₹40</td><td><span class="badge bs">3-Way Chain</span></td><td>20%</td><td>Britannia B</td><td>Britannia Y</td></tr>
+          <tr><td>Lay's Classic Chips 26g</td><td>₹20</td><td>₹14</td><td><span class="badge bv">2-Way Direct</span></td><td>30%</td><td>—</td><td>PepsiCo X</td></tr>
+          <tr><td>Kurkure Masala Munch</td><td>₹20</td><td>₹14</td><td><span class="badge bv">2-Way Direct</span></td><td>30%</td><td>—</td><td>PepsiCo X</td></tr>
+          <tr><td>Britannia Marie Gold 250g</td><td>₹30</td><td>₹21</td><td><span class="badge bv">2-Way Direct</span></td><td>30%</td><td>—</td><td>Britannia Y</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ⑪ Security -->
+  <div class="sec" id="s11">
+    <div class="sec-hdr"><div class="sec-num">11</div><div class="sec-title">Security Hardening (v2.1.0)</div></div>
+
+    <div class="alert al-d">
+      <svg viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div><strong>Critical Pre-Fix Vulnerability:</strong> The login page displayed all role passwords in plain text in a panel directly below the login form. Any person who opened the page could read all credentials without entering anything. Passwords were <code>retail123</code>, <code>dist123</code>, <code>stock123</code> — trivially guessable.</div>
+    </div>
+
+    <div class="compare">
+      <div class="cmp-col cmp-before">
+        <div class="cmp-head">
+          <svg viewBox="0 0 24 24" style="width:13px;height:13px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Before — Vulnerable
+        </div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Passwords in plain text in JS source code</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Credentials panel visible below login form</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Trivially weak passwords (8 chars, letters+digits)</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No rate limiting — unlimited login attempts</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No session token — only role stored in localStorage</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Browser autofill/save could leak credentials</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Plain string comparison — timing-attack vulnerable</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No bot detection / honeypot</div>
+      </div>
+      <div class="cmp-col cmp-after">
+        <div class="cmp-head">
+          <svg viewBox="0 0 24 24" style="width:13px;height:13px"><polyline points="20 6 9 17 4 12"/></svg>
+          After — Hardened
+        </div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Only SHA-256 hashes stored — zero raw passwords in source</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Credentials panel completely removed from UI</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>16-char strong keys with uppercase, lowercase, digits, symbols</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>5-attempt limit → 60s lockout via sessionStorage</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>32-byte cryptographic session token bound to every login</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>autocomplete=new-password + data-lpignore on all inputs</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>constantTimeEqual() XOR comparison prevents timing attacks</div>
+        <div class="cmp-row"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Hidden honeypot field detects and blocks bots</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>SHA-256 Auth Implementation</div>
+      <div class="formula">
+<span class="cmt">// Web Crypto API — hashing runs entirely in-browser, no server call needed</span>
+<span class="kw">async function</span> <span class="fn">sha256hex</span>(str) {
+  <span class="kw">const</span> data = <span class="kw">new</span> <span class="fn">TextEncoder</span>().<span class="fn">encode</span>(str);
+  <span class="kw">const</span> buf  = <span class="kw">await</span> crypto.subtle.<span class="fn">digest</span>(<span class="str">'SHA-256'</span>, data);
+  <span class="kw">return</span> [...<span class="kw">new</span> <span class="fn">Uint8Array</span>(buf)]
+    .<span class="fn">map</span>(b => b.<span class="fn">toString</span>(<span class="num">16</span>).<span class="fn">padStart</span>(<span class="num">2</span>, <span class="str">'0'</span>))
+    .<span class="fn">join</span>(<span class="str">''</span>);
+}
+
+<span class="cmt">// Constant-time comparison prevents side-channel timing attacks</span>
+<span class="kw">function</span> <span class="fn">constantTimeEqual</span>(a, b) {
+  <span class="kw">if</span> (a.length !== b.length) <span class="kw">return false</span>;
+  <span class="kw">let</span> diff = <span class="num">0</span>;
+  <span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; a.length; i++) diff |= a.<span class="fn">charCodeAt</span>(i) ^ b.<span class="fn">charCodeAt</span>(i);
+  <span class="kw">return</span> diff === <span class="num">0</span>;
+}
+
+<span class="cmt">// Session token — 32 random bytes via crypto.getRandomValues</span>
+<span class="kw">function</span> <span class="fn">generateSessionToken</span>() {
+  <span class="kw">const</span> arr = <span class="kw">new</span> <span class="fn">Uint8Array</span>(<span class="num">32</span>);
+  crypto.<span class="fn">getRandomValues</span>(arr);
+  <span class="kw">return</span> [...arr].<span class="fn">map</span>(b => b.<span class="fn">toString</span>(<span class="num">16</span>).<span class="fn">padStart</span>(<span class="num">2</span>, <span class="str">'0'</span>)).<span class="fn">join</span>(<span class="str">''</span>);
+}
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:20px 22px 14px">
+        <div class="card-title" style="margin-bottom:0"><div class="ct-dot" style="background:var(--g)"></div>Verified SHA-256 Hashes</div>
+      </div>
+      <table class="rt">
+        <thead>
+          <tr><th>Role</th><th>Access Key</th><th>SHA-256 Hash (truncated)</th><th>Strength</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Supermarket Retailer</strong></td>
+            <td><code>DoP@yR3t@!l#2026</code></td>
+            <td><code>1f5677ef…79fe75</code></td>
+            <td><span class="badge bv">Strong ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Distributor Hub</strong></td>
+            <td><code>D0P@yD!stR#2026!</code></td>
+            <td><code>55ff3525…be4277</code></td>
+            <td><span class="badge bv">Strong ✓</span></td>
+          </tr>
+          <tr>
+            <td><strong>Super Stockist HQ</strong></td>
+            <td><code>D0P@yStK#HQ!2026</code></td>
+            <td><code>0863d322…f898f</code></td>
+            <td><span class="badge bv">Strong ✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ⑫ Bug Fixes -->
+  <div class="sec" id="s12">
+    <div class="sec-hdr"><div class="sec-num">12</div><div class="sec-title">Bug Fixes — POC Level</div></div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="bt">
+        <thead>
+          <tr>
+            <th>Bug ID</th>
+            <th>Severity</th>
+            <th>File</th>
+            <th>Root Cause</th>
+            <th>Fix Applied</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>BUG-001</code></td>
+            <td><span class="badge bw">Critical</span></td>
+            <td><code>index.html</code></td>
+            <td>Plaintext passwords (<code>retail123</code> etc.) displayed in <code>.creds-hint</code> panel below the form. Any page visitor could see all credentials without logging in.</td>
+            <td>Credentials panel removed entirely. Passwords replaced with SHA-256 hashes. Strong 16-char access keys introduced.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+          <tr>
+            <td><code>BUG-002</code></td>
+            <td><span class="badge bw">High</span></td>
+            <td><code>dashboard.html</code></td>
+            <td><code>updateFlowNodes()</code> crashed with <code>TypeError: Cannot read properties of null (reading 'distributorName')</code> when processing any 2-way direct checkout. <code>d</code> was null because direct-channel transactions have no <code>distributorName</code>.</td>
+            <td>Added <code>d = txn.details.find(x => x?.distributorName) || txn.details[0] || null</code>. All property reads wrapped in <code>d && d.property</code> null guards.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+          <tr>
+            <td><code>BUG-003</code></td>
+            <td><span class="badge bi">Medium</span></td>
+            <td><code>dashboard.html</code></td>
+            <td>After <code>quickSwitchRole()</code>, sidebar nav links rebuilt but user chip (avatar letter, name, role label) retained old role values, causing visual inconsistency.</td>
+            <td>Added <code>setText('userAvatar', …)</code>, <code>setText('userName', …)</code>, <code>setText('userRole', …)</code> immediately inside <code>quickSwitchRole()</code> before <code>generateSidebar()</code>.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+          <tr>
+            <td><code>BUG-004</code></td>
+            <td><span class="badge bi">Medium</span></td>
+            <td><code>dashboard.html</code></td>
+            <td>Switch Dashboard modal <code>.current-role</code> highlight was applied only on modal open, not after switching. Re-opening the modal showed the old role highlighted.</td>
+            <td>Added <code>document.querySelectorAll('.switch-role-card').forEach(c => c.classList.toggle('current-role', c.dataset.role === newRole))</code> at end of <code>quickSwitchRole()</code>.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+          <tr>
+            <td><code>BUG-005</code></td>
+            <td><span class="badge bi">Medium</span></td>
+            <td><code>app-shell.js</code></td>
+            <td>Sign-out handler cleared <code>dp_user</code> from localStorage but did not clear <code>dp_fail_count</code> / <code>dp_lockout_until</code> from sessionStorage, leaving users temporarily locked out after re-login.</td>
+            <td>Added <code>sessionStorage.removeItem('dp_fail_count')</code> and <code>sessionStorage.removeItem('dp_lockout_until')</code> in all logout paths.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+          <tr>
+            <td><code>BUG-006</code></td>
+            <td><span class="badge bi">Low</span></td>
+            <td><code>dashboard.html</code></td>
+            <td>Auth guard used <code>JSON.parse(localStorage.getItem('dp_user') || 'null')</code> without try/catch. Corrupted <code>dp_user</code> data caused uncaught <code>SyntaxError</code> and white-screen crash instead of clean login redirect.</td>
+            <td>Wrapped auth guard in IIFE with try/catch. On error: <code>localStorage.removeItem('dp_user')</code> called, then redirect to <code>index.html</code>.</td>
+            <td><span class="badge bv">✓ Fixed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ⑬ Dashboard Switching -->
+  <div class="sec" id="s13">
+    <div class="sec-hdr"><div class="sec-num">13</div><div class="sec-title">Dashboard Switching</div></div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>Complete Switch Flow (Fixed)</div>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 1 — Open Modal</div>
+          <div class="tl-title">User clicks "Switch Dashboard" in topbar</div>
+          <div class="tl-body"><code>openSwitchModal()</code> fires. All 3 role cards rendered. Current role highlighted with <code>.current-role</code> CSS border using <code>card.dataset.role === user.role</code>.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 2 — Select Role</div>
+          <div class="tl-title">User clicks a different role card</div>
+          <div class="tl-body"><code>switchToRole(newRole)</code> called. If same role selected → no-op guard returns early. Otherwise <code>closeSwitchModal()</code> + <code>quickSwitchRole(newRole)</code>.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 3 — Session Preserved</div>
+          <div class="tl-title">Token and loginAt carried over (FIXED)</div>
+          <div class="tl-body">Original <code>sessionToken</code> and <code>loginAt</code> extracted from current session. New session object: <code>{ ...rolesMap[newRole], sessionToken, loginAt }</code> written to <code>dp_user</code>.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 4 — UI Updates (FIXED)</div>
+          <div class="tl-title">User chip, sidebar, topbar all updated</div>
+          <div class="tl-body"><code>setText('userAvatar', name[0])</code>, <code>setText('userName', …)</code>, <code>setText('userRole', …)</code> called immediately. <code>generateSidebar()</code> rebuilds nav. Topbar switch button label updated.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 5 — Default Tab Loaded</div>
+          <div class="tl-title">Role's home tab shown with fresh data</div>
+          <div class="tl-body"><code>switchTab(defaultTabs[newRole])</code> called. All panes hidden, target pane shown with CSS animation. <code>loadTabContent(tabId)</code> pulls fresh data from <code>localStorage</code> state.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Step 6 — Modal Sync (FIXED)</div>
+          <div class="tl-title">Switch modal highlights new role for next open</div>
+          <div class="tl-body"><code>.switch-role-card</code> elements updated: <code>classList.toggle('current-role', card.dataset.role === newRole)</code>. Ensures modal is always in sync with actual current role.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:20px 22px 14px">
+        <div class="card-title" style="margin-bottom:0"><div class="ct-dot" style="background:var(--s)"></div>Role → Tab Mapping</div>
+      </div>
+      <table class="rt">
+        <thead>
+          <tr><th>Role</th><th>Default Tab on Switch</th><th>All Available Tabs</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🏪 Supermarket Retailer</td>
+            <td><code>supermarket_overview</code></td>
+            <td><code>supermarket_overview</code> · <code>supermarket_billing</code> · <code>supermarket_distributors</code> · <code>supermarket_ledger</code> · <code>auto_split_engine</code></td>
+          </tr>
+          <tr>
+            <td>🚚 Distributor Hub</td>
+            <td><code>distributor_overview</code></td>
+            <td><code>distributor_overview</code> · <code>distributor_incoming</code> · <code>distributor_outgoing</code> · <code>distributor_products</code> · <code>auto_split_engine</code></td>
+          </tr>
+          <tr>
+            <td>🏭 Super Stockist HQ</td>
+            <td><code>stockist_overview</code></td>
+            <td><code>stockist_overview</code> · <code>stockist_incoming</code> · <code>stockist_network</code> · <code>auto_split_engine</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ⑭ UI/UX -->
+  <div class="sec" id="s14">
+    <div class="sec-hdr"><div class="sec-num">14</div><div class="sec-title">UI/UX Design System</div></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>CSS Design Tokens</div>
+        <div class="formula" style="font-size:11px;padding:16px 18px">
+<span class="cmt">/* Color palette */</span>
+<span class="kw">--primary</span>:     <span class="str">#6C5CE7</span>  <span class="cmt">/* Purple — brand */</span>
+<span class="kw">--secondary</span>:   <span class="str">#0984E3</span>  <span class="cmt">/* Blue — info */</span>
+<span class="kw">--success</span>:     <span class="str">#00B894</span>  <span class="cmt">/* Teal — positive */</span>
+<span class="kw">--danger</span>:      <span class="str">#D63031</span>  <span class="cmt">/* Red — alerts */</span>
+<span class="kw">--gold</span>:        <span class="str">#E17055</span>  <span class="cmt">/* Amber — warnings */</span>
+
+<span class="cmt">/* Typography */</span>
+<span class="kw">Space Grotesk</span>  <span class="cmt">headings, brand, numbers</span>
+<span class="kw">Inter</span>          <span class="cmt">body, labels, UI text</span>
+<span class="kw">JetBrains Mono</span> <span class="cmt">code, UPI IDs, barcodes</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--s)"></div>Component Library</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <span class="badge bv">KPI Cards</span>
+          <span class="badge bi">Data Tables</span>
+          <span class="badge bs">Modal Overlays</span>
+          <span class="badge bn">Toast Notifications</span>
+          <span class="badge bg2">Form Inputs</span>
+          <span class="badge bv">Split Flow Diagrams</span>
+          <span class="badge bi">Nav Sidebar</span>
+          <span class="badge bs">Product Cards</span>
+          <span class="badge bv">Shopping Cart</span>
+          <span class="badge bi">Audit Log Console</span>
+          <span class="badge bs">Badges &amp; Pills</span>
+          <span class="badge bn">Summary Chips</span>
+        </div>
+        <p style="font-size:12px;color:var(--tm)">All components use shared CSS variables. Dark mode via <code>body.dark-mode</code> class. Mobile sidebar via JS-injected <code>mobile-menu-toggle</code> button. Sidebar collapse via <code>body.sidebar-collapsed</code>.</p>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">🌙</div>
+        <div style="font-weight:700;font-size:13px">Dark Mode</div>
+        <div style="font-size:12px;color:var(--tm);margin-top:4px">One-click toggle, persisted in localStorage</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">📱</div>
+        <div style="font-weight:700;font-size:13px">Mobile Responsive</div>
+        <div style="font-size:12px;color:var(--tm);margin-top:4px">Slide-in sidebar, backdrop, Escape key close</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:28px;margin-bottom:8px">⚡</div>
+        <div style="font-weight:700;font-size:13px">Animations</div>
+        <div style="font-size:12px;color:var(--tm);margin-top:4px">Tab fade-in, cart flash, split flow pulse</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑮ Testing -->
+  <div class="sec" id="s15">
+    <div class="sec-hdr"><div class="sec-num">15</div><div class="sec-title">Testing &amp; Verification</div></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--g)"></div>Authentication Tests</div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">SHA-256 hashes verified via Node.js <code>crypto.createHash</code></span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">5 failed attempts → 60s lockout triggers correctly</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Honeypot field hidden from users, visible to bots</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Session token 64-hex-char generated on login</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Credentials panel absent from DOM on load</span>
+          <span class="test-status">PASS</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--p)"></div>Dashboard Switching Tests</div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">User chip (avatar, name, role) updates on switch</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Session token preserved across all 3 role switches</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Modal highlights new current role after switch</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Default tab correctly loaded per role</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Same-role switch is a no-op (no flicker)</span>
+          <span class="test-status">PASS</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--gold)"></div>Bug Regression Tests</div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Direct-channel checkout no longer crashes <code>updateFlowNodes</code></span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Corrupted localStorage → clean redirect, no crash</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Logout clears sessionStorage lockout counters</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">3-way + 2-way split math verified (sums to total ✓)</span>
+          <span class="test-status">PASS</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-dot" style="background:var(--s)"></div>Backend Verification</div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label"><code>python -m compileall backend/</code> — all modules pass</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label"><code>py_compile app.py routes/auth.py routes/forecast.py</code></span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">14 SQLAlchemy models — <code>db.create_all()</code> succeeds</span>
+          <span class="test-status">PASS</span>
+        </div>
+        <div class="test-row">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="test-label">Static assets (HTML, CSS, JS) served without errors</span>
+          <span class="test-status">PASS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ⑯ Future Scope -->
+  <div class="sec" id="s16">
+    <div class="sec-hdr"><div class="sec-num">16</div><div class="sec-title">Future Scope</div></div>
+    <div class="fut-item">
+      <div class="fut-ico">💳</div>
+      <div><div class="fut-title">Live Payment Gateway Integration</div><div class="fut-desc">Integrate Razorpay / PayU APIs for real UPI-based split settlement. Each split would trigger an actual IMPS transfer to the distributor and stockist UPI IDs within milliseconds of checkout confirmation.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">🔐</div>
+      <div><div class="fut-title">Server-Side JWT Authentication</div><div class="fut-desc">Replace client-side SHA-256 auth with JWT + refresh token flow on the Flask backend. Add RBAC middleware that enforces role permissions at the API route level, not just in the frontend.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">🤖</div>
+      <div><div class="fut-title">LSTM Demand Forecasting</div><div class="fut-desc">Replace Linear Regression with a time-series LSTM neural network trained on 2+ years of historical sales data. Handle seasonality, festive spikes (Diwali, Holi), and regional demand patterns more accurately.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">📱</div>
+      <div><div class="fut-title">Native Mobile App (Flutter)</div><div class="fut-desc">A Flutter mobile app for field super stockist salespersons to log retailer visits, capture GPS location, scan product barcodes, and upload credit payment photos — all synced in real time to the Flask API.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">☁️</div>
+      <div><div class="fut-title">Cloud Deployment — AWS / Azure</div><div class="fut-desc">Production deployment on AWS (EC2 + RDS PostgreSQL + S3 + CloudFront CDN). Redis caching for dashboard queries. Auto-scaling groups for peak checkout periods. Full CI/CD via GitHub Actions.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">🧾</div>
+      <div><div class="fut-title">GST &amp; E-Invoice Module</div><div class="fut-desc">Automatic GST split (CGST + SGST + IGST) calculation on every transaction. E-invoice generation compliant with India's GSTN e-invoicing mandate. HSN code catalogue per product category.</div></div>
+    </div>
+    <div class="fut-item">
+      <div class="fut-ico">🔔</div>
+      <div><div class="fut-title">Push Notifications &amp; WhatsApp Alerts</div><div class="fut-desc">WebSocket-based real-time notifications for each settlement. WhatsApp Business API integration to send payment confirmation and low-stock alerts directly to retailer / distributor phone numbers.</div></div>
+    </div>
+  </div>
+
+
+  <!-- ⑰ Conclusion -->
+  <div class="sec" id="s17">
+    <div class="sec-hdr"><div class="sec-num">17</div><div class="sec-title">Conclusion</div></div>
+    <div class="card">
+      <p style="margin-bottom:16px">
+        <strong>DoPayments v2.1.0</strong> successfully demonstrates how modern web technologies — raw HTML5, Vanilla CSS, Vanilla JavaScript, Python Flask, SQLAlchemy, and Scikit-Learn — can be combined to solve a real, high-impact problem in India's retail supply chain: the opaque, manual, error-prone flow of money from customer to manufacturer.
+      </p>
+      <p style="margin-bottom:16px">
+        The <strong>Auto-Split Engine</strong> is the platform's centrepiece — a mathematically accurate, real-time payment router that handles both 3-way chain and 2-way direct settlements, logs every payout step in a cryptographic audit trail, and displays the entire flow as an animated, interactive diagram visible to all three supply chain roles simultaneously.
+      </p>
+      <p style="margin-bottom:16px">
+        The <strong>v2.1.0 Secure Build</strong> resolves all 6 identified POC-level bugs — most critically, the complete exposure of plaintext credentials on the login page. The authentication system now uses SHA-256 hashed access keys (computed via the Web Crypto API), rate limiting, constant-time comparison, session tokens, and honeypot detection — making it significantly more secure for a client-side POC.
+      </p>
+      <p>
+        Dashboard role-switching now works end-to-end: session token is preserved, the user chip updates instantly, the sidebar rebuilds for the new role, and the switch modal stays in sync. The system is stable, bug-free at the POC level, and ready for the next phase of development: live payment gateway integration and cloud deployment.
+      </p>
+    </div>
+    <div class="alert al-g" style="margin-top:0">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div>
+        <strong>Compliance Note:</strong> This build is designed with awareness of PCI-DSS v4.0 guidelines for client-side payment applications. All credential handling uses only SHA-256 hashes and Web Crypto API standards. Full PCI-DSS Level 1 certification requires server-side controls, HSM key storage, and third-party audit — planned for the production deployment phase.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<div class="footer">
+  <div class="footer-brand">Do<span>Payments</span></div>
+  Complete Project Report v2.1.0 &nbsp;·&nbsp; © 2026 DoPayments. All Rights Reserved.<br/>
+  <span style="margin-top:5px;display:block">
+    Smart Retail · Distributor · Stockist Payment Split Platform &nbsp;·&nbsp;
+    HTML5 · Vanilla JS · Python Flask · SHA-256 Auth · SQLAlchemy · Scikit-Learn
+  </span>
+</div>
+
+</body>
+</html>
